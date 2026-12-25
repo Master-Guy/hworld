@@ -27,7 +27,7 @@ if (myArgs[0] !== 'prd' && myArgs[0] !== 'dev') {
 }
 
 // Load the settings from file
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 global.settings = process.env;
 /*
 global.settingsFile = global.rootPath + '/settings.' + myArgs[0] + '.json';
