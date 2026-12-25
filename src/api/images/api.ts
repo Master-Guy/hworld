@@ -150,15 +150,15 @@ function getImages(res: Response, amount = 25, offset = 0, filters = '') {
 	);
 }
 
-global.api.get('/images/api/:amount', (req: Request, res: Response) => {
+global.api.get('/images/api/:amount', (req: Request<{ amount: string }>, res: Response) => {
 	getImages(res, parseInt(req.params.amount));
 });
 
-global.api.get('/images/api/:amount/:offset', (req: Request, res: Response) => {
+global.api.get('/images/api/:amount/:offset', (req: Request<{ amount: string; offset: string }>, res: Response) => {
 	getImages(res, parseInt(req.params.amount), parseInt(req.params.offset) * parseInt(req.params.amount));
 });
 
-global.api.get('/images/api/:amount/:offset/:filters', (req: Request, res: Response) => {
+global.api.get('/images/api/:amount/:offset/:filters', (req: Request<{ amount: string; offset: string; filters: string }>, res: Response) => {
 	getImages(
 		res,
 		parseInt(req.params.amount),
